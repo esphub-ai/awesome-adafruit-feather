@@ -1,0 +1,13 @@
+{
+  "id": "78b341c3-bb84-4cfc-94b6-32bdf15bec02",
+  "name": "ESP32-S3 Feather 8MB RGB Blink",
+  "description": "Enable NeoPixel power on GPIO21 and blink the onboard NeoPixel on GPIO33 at low brightness.",
+  "boards": [
+    "adafruit/esp32-s3-feather-8mb"
+  ],
+  "upstream": "https://github.com/espressif/esp-idf/blob/f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0/examples/get-started/blink/main/blink_example_main.c",
+  "tags": [
+    "example"
+  ],
+  "author_id": "espressif"
+}

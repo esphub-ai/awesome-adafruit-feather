@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 export const repoRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 export const defaultRepoUrl = "https://github.com/esphub-ai/awesome-adafruit-feather";
-export const supportedBoards = new Set(["adafruit/esp32-feather-v2", "adafruit/esp32-s3-feather-8mb"]);
+export const supportedBoards = new Set(["adafruit/esp32-feather-v2", "adafruit/esp32-s3-feather-4mb", "adafruit/esp32-s3-feather-8mb", "adafruit/feather-esp32-c6", "adafruit/feather-esp32-s3-reverse-tft", "adafruit/feather-esp32-s3-tft", "adafruit/huzzah32-feather"]);
 
 export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const uuidPattern =

@@ -40,9 +40,39 @@ BOARDS = {
         "flash_bus": "quad",
         "psram": "quad"
     },
+    "adafruit/esp32-s3-feather-4mb": {
+        "soc": "esp32s3",
+        "flash_mb": 4,
+        "flash_bus": "quad",
+        "psram": "quad"
+    },
     "adafruit/esp32-s3-feather-8mb": {
         "soc": "esp32s3",
         "flash_mb": 8,
+        "flash_bus": "quad",
+        "psram": None
+    },
+    "adafruit/feather-esp32-c6": {
+        "soc": "esp32c6",
+        "flash_mb": 4,
+        "flash_bus": "quad",
+        "psram": None
+    },
+    "adafruit/feather-esp32-s3-reverse-tft": {
+        "soc": "esp32s3",
+        "flash_mb": 4,
+        "flash_bus": "quad",
+        "psram": "quad"
+    },
+    "adafruit/feather-esp32-s3-tft": {
+        "soc": "esp32s3",
+        "flash_mb": 4,
+        "flash_bus": "quad",
+        "psram": "quad"
+    },
+    "adafruit/huzzah32-feather": {
+        "soc": "esp32",
+        "flash_mb": 4,
         "flash_bus": "quad",
         "psram": None
     }

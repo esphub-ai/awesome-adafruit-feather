@@ -1,7 +1,7 @@
 {
   "id": "b5e14f38-80e5-469e-b264-7be5cc88a673",
   "name": "ESP32 Feather V2 RGB Blink",
-  "description": "Enable NeoPixel power on GPIO2 and blink the onboard NeoPixel on GPIO0 at low brightness.",
+  "description": "EspHub adaptation for Adafruit ESP32 Feather V2 based on espressif/esp-idf blink example (commit f5c3654a). Enable NeoPixel power on GPIO2 and blink the onboard NeoPixel on GPIO0 at low brightness.",
   "boards": [
     "adafruit/esp32-feather-v2"
   ],

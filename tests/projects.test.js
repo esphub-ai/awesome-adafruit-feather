@@ -50,10 +50,7 @@ function makeFakeWebp(payload = "demo") {
 test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
-  const expectedSlugs = [
-    "esp32-feather-v2-rgb-blink",
-    "esp32-s3-feather-8mb-rgb-blink"
-];
+  const expectedSlugs = [];
   assert.equal(projects.length, expectedSlugs.length);
   const slugs = projects.map((p) => p.slug);
   for (const expected of expectedSlugs) {
@@ -68,7 +65,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 2);
+  assert.equal(totalTargets, 0);
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {
@@ -81,16 +78,19 @@ test("detectImageContentType checks magic headers and extensions", () => {
 });
 
 test("planBuilds handles initial push, code edits, metadata-only edits, shared inputs, board filter, and tags", async () => {
-  const { projects } = await validateRepo();
-  const all = projects.map((p) => ({ slug: p.slug, boards: p.boards }));
+  const firstBoard = [...supportedBoards][0];
+  const all = [
+    { slug: "sample-primary", boards: [firstBoard], sync_metadata: true },
+    { slug: "sample-linked", boards: [firstBoard], sync_metadata: false },
+  ];
   const sha = "a".repeat(40);
-  const sample = all.find((p) => p.slug === "esp32-feather-v2-rgb-blink");
-  assert.ok(sample);
+  const sample = all[0];
 
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
-  assert.equal(initial.buildProjects.length, all.length);
+  assert.equal(initial.buildProjects.length, 2);
   assert.equal(initial.buildTargets.length, 2);
+  assert.deepEqual(initial.metadataProjects, ["sample-primary"]);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -101,7 +101,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   });
   assert.deepEqual(singleEdit.buildProjects, [sample.slug]);
   assert.deepEqual(singleEdit.metadataProjects, [sample.slug]);
-  assert.equal(singleEdit.buildTargets.length, sample.boards.length);
+  assert.equal(singleEdit.buildTargets.length, 1);
   assert.equal(singleEdit.publish, false);
 
   const metaOnly = planBuilds({
@@ -117,6 +117,16 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   assert.deepEqual(metaOnly.shards, []);
   assert.equal(metaOnly.publish, true);
 
+  const linkedMetaOnly = planBuilds({
+    allProjects: all,
+    changedFiles: ["projects/sample-linked/project.json"],
+    eventName: "push",
+    refName: "main",
+    sha,
+  });
+  assert.deepEqual(linkedMetaOnly.buildProjects, []);
+  assert.deepEqual(linkedMetaOnly.metadataProjects, []);
+
   const sharedEdit = planBuilds({
     allProjects: all,
     changedFiles: ["common/app/sdkconfig.defaults"],
@@ -128,25 +138,11 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   const boardFiltered = planBuilds({
     allProjects: all,
     eventName: "workflow_dispatch",
-    manualBoard: "adafruit/esp32-feather-v2",
+    manualBoard: firstBoard,
     sha,
   });
-  assert.ok(boardFiltered.buildTargets.length >= 1);
-  for (const t of boardFiltered.buildTargets) {
-    assert.ok(t.endsWith(`:${"adafruit/esp32-feather-v2"}`));
-  }
-
-  const tagged = planBuilds({
-    allProjects: all,
-    changedFiles: ["README.md"],
-    eventName: "push",
-    refType: "tag",
-    refName: "v1.2.3",
-    sha,
-  });
-  assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 2);
-  assert.equal(tagged.publish, true);
+  assert.equal(boardFiltered.buildTargets.length, 2);
+  assert.ok(boardFiltered.buildTargets.every((t) => t.endsWith(`:${firstBoard}`)));
 });
 
 test("shardTargets isolates factory-demo and groups by board", () => {

@@ -2,6 +2,14 @@
 
 EspHub projects and firmware examples for Adafruit Feather ESP32 series.
 
+## On EspHub
+
+[EspHub](https://esphub.ai) gives coding agents such as Claude Code, Codex, and Cursor MCP tools to build, wirelessly OTA-flash, roll back, and remotely access ESP32 boards.
+
+- **Board pages:** [Adafruit ESP32 Feather V2](https://esphub.ai/boards/adafruit/esp32-feather-v2) · [Adafruit ESP32-S3 Feather 4MB Flash 2MB PSRAM](https://esphub.ai/boards/adafruit/esp32-s3-feather-4mb) · [Adafruit ESP32-S3 Feather 8MB](https://esphub.ai/boards/adafruit/esp32-s3-feather-8mb) · [Adafruit ESP32-C6 Feather](https://esphub.ai/boards/adafruit/feather-esp32-c6) · [Adafruit ESP32-S3 Reverse TFT Feather](https://esphub.ai/boards/adafruit/feather-esp32-s3-reverse-tft) · [Adafruit ESP32-S3 TFT Feather](https://esphub.ai/boards/adafruit/feather-esp32-s3-tft) · [Adafruit HUZZAH32 ESP32 Feather](https://esphub.ai/boards/adafruit/huzzah32-feather)
+- **Compare:** [ESP32-S3 boards with display](https://esphub.ai/boards/best/esp32-s3-display) · [Wi-Fi 6 / Thread / Zigbee boards](https://esphub.ai/boards/best/esp32-wifi6-thread)
+- **Browse:** [All Adafruit boards](https://esphub.ai/boards/adafruit) · [All ESP32 boards](https://esphub.ai/boards) · [All projects](https://esphub.ai/projects)
+
 ## Supported Boards
 
 | Board ID | Model | SoC | Flash | PSRAM |
